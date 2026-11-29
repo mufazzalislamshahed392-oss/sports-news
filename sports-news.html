@@ -1,0 +1,606 @@
+news new <!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports News Live</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --navy: #122039;
+      --red: #ed3547;
+      --blue: #2d68cf;
+      --green: #24a36a;
+      --paper: #f2f5f9;
+      --text: #19243a;
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--text);
+      font-family: Arial, "Noto Sans Bengali", sans-serif;
+    }
+
+    .ticker {
+      background: var(--red);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .ticker-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: auto;
+      padding: 9px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .ticker-label {
+      padding: 4px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 4px;
+    }
+
+    header {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .nav,
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .brand-box {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: #dce5f2;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .news-card {
+      padding: 20px;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(25, 36, 58, 0.08);
+      overflow: hidden;
+    }
+
+    .news-image {
+      width: calc(100% + 40px);
+      height: 170px;
+      margin: -20px -20px 16px;
+      display: block;
+      object-fit: cover;
+      background: #e8edf5;
+    }
+
+    .news-category {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 9px;
+      border-radius: 12px;
+      background: #edf2fb;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .news-card h3 {
+      margin: 0 0 8px;
+      line-height: 1.45;
+    }
+
+    .news-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .details {
+      display: block;
+      margin-top: 12px;
+      color: #526078;
+      line-height: 1.7;
+    }
+
+    .read-more {
+      display: inline-block;
+      margin-top: 14px;
+      border: 0;
+      border-radius: 20px;
+      padding: 9px 14px;
+      background: #edf2fb;
+      color: var(--blue);
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    main { padding: 24px 0 50px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .hero-main,
+    .breaking,
+    .match-card,
+    .score-board {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(25, 36, 58, 0.08);
+    }
+
+    .hero-main {
+      min-height: 250px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: #ffffff;
+      background: linear-gradient(135deg, #122039, #2d68cf);
+    }
+
+    .live-label {
+      width: fit-content;
+      padding: 6px 10px;
+      border-radius: 5px;
+      background: var(--red);
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .hero-main h1 {
+      max-width: 700px;
+      margin: 12px 0 8px;
+      font-size: 36px;
+    }
+
+    .hero-main p {
+      margin: 0;
+      color: #dfe7f4;
+    }
+
+    .breaking {
+      padding: 20px;
+    }
+
+    .breaking h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .news-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #edf0f5;
+      line-height: 1.5;
+      color: #526078;
+    }
+
+    .news-item:last-child { border-bottom: 0; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 24px 0 14px;
+      font-size: 22px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 24px;
+      border-radius: 5px;
+      background: var(--red);
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .match-card {
+      padding: 18px;
+    }
+
+    .match-head {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status {
+      padding: 4px 8px;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .status.live { background: var(--red); }
+    .status.upcoming { background: var(--blue); }
+    .status.recent { background: var(--green); }
+
+    .teams {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .team-badge {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 8px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #edf2fb;
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    .team-name,
+    .match-time {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .score {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .match-time {
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .score-board {
+      margin-top: 16px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+    }
+
+    .score-board strong {
+      display: block;
+      color: var(--red);
+      font-size: 24px;
+    }
+
+    .score-board span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .ad-slot,
+    .sponsored-card,
+    .newsletter {
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(25, 36, 58, 0.08);
+    }
+
+    .ad-slot {
+      min-height: 96px;
+      margin: 22px 0;
+      display: grid;
+      place-items: center;
+      border: 1px dashed #cbd4e3;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .ad-slot small {
+      display: block;
+      margin-top: 5px;
+    }
+
+    .revenue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .sponsored-card,
+    .newsletter {
+      padding: 20px;
+    }
+
+    .sponsored-card h3,
+    .newsletter h3 {
+      margin-top: 0;
+    }
+
+    .sponsored-card p,
+    .newsletter p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .newsletter-form input {
+      min-width: 0;
+      flex: 1;
+      padding: 11px 12px;
+      border: 1px solid #dce4ef;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    .newsletter-form button,
+    .support-button {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 16px;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .newsletter-message {
+      display: none;
+      margin-top: 10px;
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; }
+      .match-grid { grid-template-columns: repeat(2, 1fr); }
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .revenue-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 16px 0; }
+      .nav-links { width: 100%; gap: 12px; overflow-x: auto; }
+      .hero-main h1 { font-size: 28px; }
+      .match-grid,
+      .news-grid,
+      .score-board { grid-template-columns: 1fr; }
+      .score-board div { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-label">LIVE</span>
+      <span>ফুটবল, ক্রিকেট ও ব্যাডমিন্টনের সর্বশেষ সংবাদ ও স্কোর</span>
+    </div>
+  </div>
+
+  <header>
+    <nav class="nav">
+      <div class="brand"><span class="brand-box">⚡</span>Sports 24</div>
+      <div class="nav-links">
+        <a href="#live">Live</a>
+        <a href="#bangladesh">বাংলাদেশ</a>
+        <a href="#international">আন্তর্জাতিক</a>
+        <a href="#politics">রাজনীতি</a>
+        <a href="#entertainment">বিনোদন</a>
+        <a href="#technology">প্রযুক্তি</a>
+        <a href="#football">Football</a>
+        <a href="#cricket">Cricket</a>
+        <a href="#badminton">Badminton</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <article class="hero-main">
+        <span class="live-label">LIVE NEWS</span>
+        <h1>আজকের সর্বশেষ খেলার সংবাদ ও স্কোর আপডেট</h1>
+        <p>একই স্থান থেকে লাইভ ম্যাচ, সাম্প্রতিক ফলাফল এবং আসন্ন প্রতিযোগিতা দেখুন।</p>
+      </article>
+
+      <aside class="breaking">
+        <h2>ব্রেকিং নিউজ</h2>
+        <div class="news-item">ফুটবলে রাতের ম্যাচের প্রস্তুতি চলছে</div>
+        <div class="news-item">ক্রিকেট সিরিজে নতুন রেকর্ডের অপেক্ষা</div>
+        <div class="news-item">ব্যাডমিন্টন সেমিফাইনালের সময় ঘোষণা</div>
+      </aside>
+    </section>
+
+    <section class="score-board">
+      <div><strong>09</strong><span>Live Matches</span></div>
+      <div><strong>12</strong><span>Upcoming</span></div>
+      <div><strong>24</strong><span>Recent Results</span></div>
+      <div><strong>03</strong><span>Sports</span></div>
+    </section>
+
+    <aside class="ad-slot" aria-label="Advertisement">
+      Advertisement
+      <small>AdSense বিজ্ঞাপন বা অনুমোদিত স্পন্সর এখানে দেখাবে</small>
+    </aside>
+
+    <h2 class="section-title" id="live">Live Match Center</h2>
+    <section class="match-grid">
+      <article class="match-card" id="football">
+        <div class="match-head"><span>Football • Premier League</span><span class="status live">LIVE</span></div>
+        <div class="teams">
+          <div><div class="team-badge">ALP</div><div class="team-name">Team Alpha</div></div>
+          <div class="score">2 - 1</div>
+          <div><div class="team-badge">BET</div><div class="team-name">Team Beta</div></div>
+        </div>
+        <div class="match-time">Live • 72 Minutes</div>
+      </article>
+
+      <article class="match-card" id="cricket">
+        <div class="match-head"><span>Cricket • T20 Series</span><span class="status live">LIVE</span></div>
+        <div class="teams">
+          <div><div class="team-badge">GRN</div><div class="team-name">Team Green</div></div>
+          <div class="score">164 - 151</div>
+          <div><div class="team-badge">GLD</div><div class="team-name">Team Gold</div></div>
+        </div>
+        <div class="match-time">Live • 18.4 Overs</div>
+      </article>
+
+      <article class="match-card" id="badminton">
+        <div class="match-head"><span>Badminton • Open</span><span class="status live">LIVE</span></div>
+        <div class="teams">
+          <div><div class="team-badge">PA</div><div class="team-name">Player A</div></div>
+          <div class="score">21 - 19</div>
+          <div><div class="team-badge">PB</div><div class="team-name">Player B</div></div>
+        </div>
+        <div class="match-time">Live • Game 2</div>
+      </article>
+    </section>
+
+    <h2 class="section-title">আজকের সংবাদ</h2>
+    <section class="news-grid">
+      <article class="news-card" id="bangladesh">
+        <img class="news-image" src="https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=700&q=80" alt="বাংলাদেশের দৃশ্য">
+        <span class="news-category">বাংলাদেশ</span>
+        <h3>দেশজুড়ে নতুন উন্নয়ন কার্যক্রম শুরু</h3>
+        <p>শিক্ষা, স্বাস্থ্য ও যোগাযোগ খাতে জনসেবার সুযোগ বাড়ানোর পরিকল্পনা নেওয়া হয়েছে।</p>
+        <p class="details">দেশের বিভিন্ন অঞ্চলের মানুষের জন্য সেবা সহজ করতে সরকার ও বিভিন্ন প্রতিষ্ঠান উন্নয়ন প্রকল্প বাস্তবায়ন করছে। প্রকল্পগুলো ধাপে ধাপে শুরু হচ্ছে।</p>
+        <button class="read-more" type="button">বিস্তারিত</button>
+      </article>
+
+      <article class="news-card" id="international">
+        <img class="news-image" src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=700&q=80" alt="আন্তর্জাতিক সংবাদ">
+        <span class="news-category">আন্তর্জাতিক</span>
+        <h3>বিশ্বের গুরুত্বপূর্ণ দেশে বৈঠক শুরু</h3>
+        <p>আন্তর্জাতিক শান্তি, বাণিজ্য ও জলবায়ু নিয়ে নেতাদের আলোচনা চলছে।</p>
+        <p class="details">বৈঠকটিতে আন্তর্জাতিক সহযোগিতা, স্থিতিশীলতা এবং মানুষের জীবনমান উন্নয়ন নিয়ে যৌথ সিদ্ধান্তের সম্ভাবনা আলোচনা করা হচ্ছে।</p>
+        <button class="read-more" type="button">বিস্তারিত</button>
+      </article>
+
+      <article class="news-card" id="politics">
+        <img class="news-image" src="https://images.unsplash.com/photo-1523995462485-3d171b5c8fa9?auto=format&fit=crop&w=700&q=80" alt="রাজনীতি সংবাদ">
+        <span class="news-category">রাজনীতি</span>
+        <h3>নির্বাচনী প্রস্তুতি নিয়ে কর্মসূচি ঘোষণা</h3>
+        <p>রাজনৈতিক দলগুলো জনসংযোগ ও স্বচ্ছতা বাড়াতে কর্মসূচি ঘোষণা করেছে।</p>
+        <p class="details">রাজনৈতিক দলগুলো নাগরিকের প্রশ্ন শুনতে এবং স্থানীয় উন্নয়ন নিয়ে আলোচনা করতে জনসংযোগ বাড়ানোর কথা জানিয়েছে।</p>
+        <button class="read-more" type="button">বিস্তারিত</button>
+      </article>
+
+      <article class="news-card" id="entertainment">
+        <img class="news-image" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=80" alt="বিনোদন ও সিনেমা">
+        <span class="news-category">বিনোদন</span>
+        <h3>নতুন সিনেমা উৎসবের তারিখ প্রকাশ</h3>
+        <p>দেশি ও আন্তর্জাতিক চলচ্চিত্র নিয়ে উৎসব আয়োজনের প্রস্তুতি চলছে।</p>
+        <p class="details">উৎসবে নতুন সিনেমা, সৃজনশীল চলচ্চিত্র এবং দর্শকের প্রশ্নোত্তর অনুষ্ঠান থাকবে। বিস্তারিত সময় ও লিস্ট পরে প্রকাশিত হবে।</p>
+        <button class="read-more" type="button">বিস্তারিত</button>
+      </article>
+
+      <article class="news-card" id="technology">
+        <img class="news-image" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80" alt="প্রযুক্তি">
+        <span class="news-category">প্রযুক্তি</span>
+        <h3>ডিজিটাল প্রযুক্তিতে নতুন সেবা চালু</h3>
+        <p>ব্যবহারবান্ধব মোবাইল সেবা ও অনলাইন সুবিধা নিয়ে আলোচনা চলছে।</p>
+        <p class="details">নতুন সেবায় তথ্য নিরাপত্তা, সহজ ব্যবহার এবং কম খরচে যোগাযোগের সুযোগ থাকবে বলে সংশ্লিষ্ট কর্তৃপক্ষ জানিয়েছে।</p>
+        <button class="read-more" type="button">বিস্তারিত</button>
+      </article>
+
+      <article class="news-card">
+        <img class="news-image" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=80" alt="স্বাস্থ্যসেবা">
+        <span class="news-category">স্বাস্থ্য</span>
+        <h3>জনস্বাস্থ্য সচেতনতায় বিশেষ কর্মসূচি</h3>
+        <p>নিরাপদ খাদ্য, পরিষ্কার পরিবেশ এবং নিয়মিত স্বাস্থ্য পরীক্ষার তাগিদ দেওয়া হচ্ছে।</p>
+        <p class="details">স্থানীয় স্বাস্থ্যকর্মীরা পরামর্শ, পরীক্ষা এবং প্রাথমিক সচেতনতা কার্যক্রম পরিচালনায় বিশেষ উদ্যোগ নিচ্ছেন।</p>
+        <button class="read-more" type="button">বিস্তারিত</button>
+      </article>
+    </section>
+
+    <section class="revenue-grid" aria-label="Newsletter and sponsored content">
+      <article class="sponsored-card">
+        <span class="news-category">Sponsored</span>
+        <h3>ব্র্যান্ড পার্টনারশিপ</h3>
+        <p>উপযুক্ত স্পোর্টস বা খবরভিত্তিক ব্র্যান্ডের অনুমোদিত বিজ্ঞাপন এখানে দেখা যাবে।</p>
+        <button class="support-button" type="button" id="sponsorButton">স্পন্সর হতে যোগাযোগ</button>
+      </article>
+
+      <article class="newsletter">
+        <h3>দৈনিক নিউজলেটার</h3>
+        <p>নতুন খবর ও বড় সংবাদ ইমেল পেতে সাবস্ক্রাইব করুন।</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="emailInput" placeholder="আপনার ইমেল" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="newsletter-message" id="newsletterMessage">সাবস্ক্রিপশন প্রস্তুত হয়েছে!</div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll(".read-more").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const details = this.previousElementSibling;
+        const isOpen = details.style.display === "block";
+        details.style.display = isOpen ? "none" : "block";
+        this.textContent = isOpen ? "বিস্তারিত" : "সংক্ষেপে";
+      });
+    });
+
+    document.getElementById("newsletterForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      document.getElementById("newsletterMessage").style.display = "block";
+      this.reset();
+    });
+
+    document.getElementById("sponsorButton").addEventListener("click", function () {
+      window.location.href = "mailto:sponsor@example.com?subject=Sports News Sponsorship";
+    });
+  </script>
+</body>
+</html>
